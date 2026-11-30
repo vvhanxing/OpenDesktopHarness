@@ -272,7 +272,7 @@ def restore_backups(stash: Dict[str, str]) -> None:
 def main() -> int:
     # 与真实应用（main.py）保持一致：QApplication 的组织/应用名会追加到
     # AppConfigLocation（Qt 行为），config._config_dir 又拼接一次，因此真实
-    # 配置文件位于 {LOCALAPPDATA}/Panasonic/Open Desktop Harness/Panasonic/
+    # 配置文件位于 {LOCALAPPDATA}/OpenDesktopHarness/Open Desktop Harness/OpenDesktopHarness/
     # Open Desktop Harness/ 下。必须先设置名字再计算路径，否则 backup/restore
     # 会操作外层目录，导致备份/恢复失效、测试数据残留。
     from harness.config import APP_NAME, ORG_NAME

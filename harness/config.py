@@ -16,7 +16,7 @@ from typing import Any, Dict, List
 from PySide6.QtCore import QDir, QStandardPaths
 
 APP_NAME = "Open Desktop Harness"
-ORG_NAME = "Panasonic"
+ORG_NAME = "OpenDesktopHarness"
 DEFAULT_BASE_URL = "https://ookoo.is.panasonic.cn/v1"
 
 # ---- OpenAI 兼容模式服务商预设（供设置界面快速填充）----
