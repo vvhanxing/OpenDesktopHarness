@@ -2075,7 +2075,7 @@ class MainWindow(QMainWindow):
         if not ok or not command.strip():
             return
         timeout, ok2 = QInputDialog.getInt(self, "超时", "超时秒数：",
-                                           self.cfg.command_timeout, 1, 3600)
+                                           self.cfg.command_timeout, 1, 2147483647)
         if not ok2:
             return
         spec = CommandSpec(command=command.strip(), cwd=".", timeout=int(timeout),
@@ -2101,7 +2101,7 @@ class MainWindow(QMainWindow):
         if not ok or not script.strip():
             return
         timeout, ok2 = QInputDialog.getInt(self, "超时", "超时秒数：",
-                                           self.cfg.command_timeout, 1, 3600)
+                                           self.cfg.command_timeout, 1, 2147483647)
         if not ok2:
             return
         spec = CommandSpec(command=script.strip(), cwd=".", timeout=int(timeout),

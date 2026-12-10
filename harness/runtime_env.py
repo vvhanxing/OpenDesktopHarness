@@ -1,9 +1,9 @@
-"""随包分发的 Python 运行环境（``./python3.12.16``）定位与环境注入。
+"""随包分发的 Python 运行环境（``./python3.12.10``）定位与环境注入。
 
 设计目标：
-- 打包后 ``python3.12.16`` 目录与 ``Harness.exe`` 同级分发，程序**默认**使用
+- 打包后 ``python3.12.10`` 目录与 ``Harness.exe`` 同级分发，程序**默认**使用
   它来执行 ``python`` / ``pip`` 以及 Python 沙箱脚本，而不是用户本机的 Python；
-- 源码运行时同样优先使用项目根目录下的 ``./python3.12.16``；
+- 源码运行时同样优先使用项目根目录下的 ``./python3.12.10``；
 - 兼容 PyInstaller 单文件（``sys._MEIPASS``）、目录模式（``_internal``）以及
   直接运行 exe 三种情形。
 
@@ -16,7 +16,7 @@ import sys
 from typing import Any, List
 
 # 与项目根目录下的文件夹名保持一致
-BUNDLED_DIR_NAME = "python3.12.16"
+BUNDLED_DIR_NAME = "python3.12.10"
 
 # 源码运行时的项目根目录（harness/ 的上一级）
 SOURCE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +27,7 @@ ENV_PYTHON_HOME = "HARNESS_PYTHON_HOME"
 
 
 def app_base_dirs() -> List[str]:
-    """返回可能存放 ``python3.12.16`` 的应用根目录（按优先级排序）。"""
+    """返回可能存放 ``python3.12.10`` 的应用根目录（按优先级排序）。"""
     exe_dir = os.path.dirname(os.path.abspath(sys.executable or ""))
     candidates = [
         exe_dir,
@@ -58,7 +58,7 @@ def _has_python(root: str) -> bool:
 def bundled_python_dir() -> str:
     """定位随包分发的 Python 根目录；找不到返回空字符串。
 
-    先查各应用目录下的 ``python3.12.16`` 子目录（优先），再退化为应用目录本身
+    先查各应用目录下的 ``python3.12.10`` 子目录（优先），再退化为应用目录本身
     就是一个 Python 环境的情况。
     """
     bases = app_base_dirs()

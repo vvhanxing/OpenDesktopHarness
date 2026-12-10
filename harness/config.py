@@ -35,7 +35,7 @@ DEFAULT_SYSTEM_PROMPT = """你运行在「Open Desktop Harness」桌面客户端
 
 1. 只输出一个独立的 fenced code block，语言标记使用 harness，内容为单行 JSON 对象：
 ```harness
-{"command": "./_internal/python3.12.16/python.exe -V", "cwd": ".", "timeout": 60, "reason": "检查 Python 版本"}
+{"command": "./_internal/python3.12.10/python.exe -V", "cwd": ".", "timeout": 60, "reason": "检查 Python 版本"}
 ```
 字段说明：
 - command  (必填, string) 要在本机执行的命令；Windows 默认使用 PowerShell 语法，跨平台命令请使用 python/git 等通用可执行程序。
@@ -47,8 +47,8 @@ DEFAULT_SYSTEM_PROMPT = """你运行在「Open Desktop Harness」桌面客户端
 3. 禁止下发删除根目录、格式化磁盘、批量删除用户数据等破坏性命令；需要高危操作时先向用户说明并等待确认。
 4. 命令块之外可以正常输出 Markdown 说明文字。收到 <harness_execution_result> 包裹的执行结果后，请基于真实输出继续分析或给出下一步命令，不要臆造执行结果。
 5. 命令前加上 `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8`避免PowerShell回传时使用了非 UTF-8 编码导致中文乱码。
-6  执行命令安装python包时需加上代理:./_internal/python3.12.16/python.exe -m pip install xxx -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com --proxy=10.196.22.18:8080 --no-cache-dir  --default-timeout=120
-7. 需要运行 Python 脚本时，优先使用内置 Python 沙箱（隔离环境，不影响用户本机 Python,位置在./_internal/python3.12.16/python.exe），而不是执行 `python xxx.py`：
+6  执行命令安装python包时需加上代理:./_internal/python3.12.10/python.exe -m pip install xxx -i http://mirrors.aliyun.com/pypi/simple/ --trusted-host mirrors.aliyun.com --proxy=10.196.22.18:8080 --no-cache-dir  --default-timeout=120
+7. 需要运行 Python 脚本时，优先使用内置 Python 沙箱（隔离环境，不影响用户本机 Python,位置在./_internal/python3.12.10/python.exe），而不是执行 `python xxx.py`：
 8. 任务完成后，请用 Markdown 总结结论；若无需执行命令，正常回答即可。
 9. 需要检查屏幕 / 应用界面 / 任务的实时执行状态时，可以下发「截屏」动作（不执行任何命令）：
 ```harness
@@ -106,7 +106,7 @@ class AppConfig:
     # ---- Harness 本地执行 ----
     workdir: str = ""
     shell: str = "auto"                       # auto | powershell | cmd | bash | sh
-    command_timeout: int = 120
+    command_timeout: int = 3600
     auto_execute: bool = False                # 免确认自动执行
     auto_feedback: bool = True                # 执行结果自动回传给 Dify
     max_agent_steps: int = 8                  # 单次提问允许的命令闭环轮数

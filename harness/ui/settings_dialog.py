@@ -412,7 +412,7 @@ class SettingsDialog(QDialog):
         form.addRow("Shell", self.shell)
 
         self.command_timeout = QSpinBox()
-        self.command_timeout.setRange(1, 3600)
+        self.command_timeout.setRange(1, 2147483647)  # 不设实际上限
         self.command_timeout.setValue(int(self.cfg.command_timeout))
         self.command_timeout.setSuffix(" s")
         form.addRow("默认命令超时", self.command_timeout)
@@ -482,11 +482,11 @@ class SettingsDialog(QDialog):
         py_row = QHBoxLayout()
         self.sandbox_python = QLineEdit(self.cfg.sandbox_python)
         self.sandbox_python.setPlaceholderText(
-            "留空自动使用内置环境 python3.12.16；也可指定 python.exe 绝对路径")
+            "留空自动使用内置环境 python3.12.10；也可指定 python.exe 绝对路径")
         py_browse = QPushButton("浏览…")
         py_browse.clicked.connect(self._pick_sandbox_python)
         py_bundled = QPushButton("使用内置环境")
-        py_bundled.setToolTip("使用程序目录下随包分发的 python3.12.16")
+        py_bundled.setToolTip("使用程序目录下随包分发的 python3.12.10")
         py_bundled.clicked.connect(self._use_bundled_python)
         py_row.addWidget(self.sandbox_python, 1)
         py_row.addWidget(py_browse)
@@ -558,13 +558,13 @@ class SettingsDialog(QDialog):
             self.sandbox_python.setText(path)
 
     def _use_bundled_python(self) -> None:
-        """把解释器设置为随包分发的 python3.12.16。"""
+        """把解释器设置为随包分发的 python3.12.10。"""
         from .. import runtime_env
         exe = runtime_env.bundled_python_exe()
         if not exe:
             QMessageBox.warning(
                 self, "Python 沙箱",
-                "未找到随包分发的 Python 环境（python3.12.16/python.exe）。\n"
+                "未找到随包分发的 Python 环境（python3.12.10/python.exe）。\n"
                 "请确认该文件夹与 Harness.exe 位于同一目录。")
             return
         self.sandbox_python.setText(exe)

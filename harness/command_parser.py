@@ -126,7 +126,7 @@ def _spec_from_json(obj: Dict[str, Any], raw: str, source: str) -> Optional[Comm
         shell_hint = ""
     return CommandSpec(command=command.strip(),
                        cwd=str(cwd).strip() or ".",
-                       timeout=max(1, min(timeout, 3600)),
+                       timeout=max(1, timeout),
                        reason=str(obj.get("reason") or obj.get("desc") or "").strip(),
                        shell_hint="" if is_python else shell_hint,
                        kind=KIND_PYTHON if is_python else KIND_SHELL,
@@ -154,7 +154,7 @@ def _screenshot_spec_from_json(obj: Dict[str, Any], raw: str, source: str) -> Co
         params["region"] = "full"
     return CommandSpec(command="screenshot",
                        cwd=str(obj.get("cwd") or ".").strip() or ".",
-                       timeout=max(1, min(timeout, 3600)),
+                       timeout=max(1, timeout),
                        reason=str(obj.get("reason") or obj.get("desc") or "").strip()
                        or "AI 请求截取屏幕检查执行状态",
                        shell_hint="", kind=KIND_SCREENSHOT,

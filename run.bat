@@ -1,5 +1,5 @@
 @echo off
-rem Open Desktop Harness 启动脚本
+rem ViVi Desktop Harness 启动脚本
 cd /d "%~dp0"
 
 where python >nul 2>nul

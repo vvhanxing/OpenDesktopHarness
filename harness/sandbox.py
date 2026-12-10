@@ -185,7 +185,7 @@ def resolve_interpreter(
             "点击「创建 / 修复虚拟环境」。"
         )
 
-    # 随包分发的独立环境优先：打包后默认使用 ./python3.12.16，不依赖用户本机 Python
+    # 随包分发的独立环境优先：打包后默认使用 ./python3.12.10，不依赖用户本机 Python
     bundled = runtime_env.bundled_python_exe()
     if bundled:
         return bundled, [], f"随包分发的 Python 环境（{os.path.dirname(bundled)}）", ""

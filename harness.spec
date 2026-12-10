@@ -8,18 +8,18 @@
 产物结构（dist/Harness/）：
 
     Harness/Harness.exe
-    Harness/python3.12.16/          <- 随包分发的独立 Python 环境
+    Harness/python3.12.10/          <- 随包分发的独立 Python 环境
     Harness/harness/sandbox_guard.py
     Harness/harness/sandbox_runner.py
     ...（PySide6 等运行库）
 
 为什么是「目录模式」而不是单文件：
-    需求要求把项目目录下的 ``./python3.12.16``（约 150MB，含 Lib/DLLs/Library/bin）
+    需求要求把项目目录下的 ``./python3.12.10``（约 150MB，含 Lib/DLLs/Library/bin）
     一起分发。若打成单文件（-F），每次启动都要把整个解释器解压到 ``sys._MEIPASS``
     临时目录：启动慢、占磁盘，临时目录被清理后沙箱子进程也会失效。
-    目录模式下 ``python3.12.16`` 与 ``Harness.exe`` 同级，沙箱与 shell 命令可以长期
+    目录模式下 ``python3.12.10`` 与 ``Harness.exe`` 同级，沙箱与 shell 命令可以长期
     直接使用它；``contents_directory="."`` 让依赖平铺（不使用 _internal），使
-    ``harness/`` 与 ``python3.12.16/`` 都在 exe 同级目录，符合
+    ``harness/`` 与 ``python3.12.10/`` 都在 exe 同级目录，符合
     ``harness/runtime_env.py`` 与 ``harness/sandbox.py`` 的搜索路径。
 
 为什么需要这个 spec：
@@ -34,7 +34,7 @@
         --contents-directory . ^
         --add-data "harness/sandbox_guard.py;harness" ^
         --add-data "harness/sandbox_runner.py;harness" ^
-        --add-data "python3.12.16;python3.12.16" ^
+        --add-data "python3.12.10;python3.12.10" ^
         main.py
 """
 
@@ -46,7 +46,7 @@ PROJECT_ROOT = Path(SPECPATH)          # noqa: F821 - PyInstaller 注入的全�
 SANDBOX_RUNTIME_FILES = ("sandbox_guard.py", "sandbox_runner.py")
 
 # 随包分发的独立 Python 运行环境（与项目根目录下的文件夹同名）
-BUNDLED_PYTHON_DIR_NAME = "python3.12.16"
+BUNDLED_PYTHON_DIR_NAME = "python3.12.10"
 BUNDLED_PYTHON_DIR = PROJECT_ROOT / BUNDLED_PYTHON_DIR_NAME
 # ==================== 新增：图标路径 ====================
 APP_ICON = PROJECT_ROOT / "app.ico"
@@ -61,7 +61,7 @@ datas = [
     for name in SANDBOX_RUNTIME_FILES
 ]
 
-# 整个解释器目录原样复制到 exe 同级：Harness/python3.12.16/python.exe
+# 整个解释器目录原样复制到 exe 同级：Harness/python3.12.10/python.exe
 if BUNDLED_PYTHON_DIR.is_dir():
     datas.append((str(BUNDLED_PYTHON_DIR), BUNDLED_PYTHON_DIR_NAME))
     print(f"[harness.spec] 打包内置 Python 环境: {BUNDLED_PYTHON_DIR}")
@@ -121,5 +121,5 @@ coll = COLLECT(                          # noqa: F821
     upx=False,
     upx_exclude=[],
     name="Harness",
-    contents_directory=".",              # 依赖平铺，python3.12.16 与 exe 同级
+    contents_directory=".",              # 依赖平铺，python3.12.10 与 exe 同级
 )

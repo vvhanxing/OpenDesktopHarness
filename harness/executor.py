@@ -330,7 +330,7 @@ class CommandExecutor(QObject):
         env = QProcessEnvironment.systemEnvironment()
         env.insert("PYTHONIOENCODING", "utf-8")
         env.insert("PYTHONUTF8", "1")
-        # 把随包分发的 python3.12.16 前置到 PATH：
+        # 把随包分发的 python3.12.10 前置到 PATH：
         # 模型执行 `python -V` / `pip install ...` 时默认使用内置环境
         runtime_env.prepend_python_paths(env)
         return env
