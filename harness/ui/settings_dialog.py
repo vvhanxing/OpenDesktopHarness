@@ -423,12 +423,12 @@ class SettingsDialog(QDialog):
         form.addRow("单条回答最多执行命令数", self.max_commands)
 
         self.max_steps = QSpinBox()
-        self.max_steps.setRange(1, 30)
+        self.max_steps.setRange(1, 1000)
         self.max_steps.setValue(int(self.cfg.max_agent_steps))
         form.addRow("命令闭环最大轮数", self.max_steps)
 
         self.max_output = QSpinBox()
-        self.max_output.setRange(1000, 200000)
+        self.max_output.setRange(1000, 300000)
         self.max_output.setSingleStep(1000)
         self.max_output.setValue(int(self.cfg.max_output_chars))
         self.max_output.setSuffix(" 字符")

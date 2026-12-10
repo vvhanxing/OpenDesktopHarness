@@ -106,13 +106,13 @@ class AppConfig:
     # ---- Harness 本地执行 ----
     workdir: str = ""
     shell: str = "auto"                       # auto | powershell | cmd | bash | sh
-    command_timeout: int = 3600
+    command_timeout: int = 36000
     auto_execute: bool = False                # 免确认自动执行
     auto_feedback: bool = True                # 执行结果自动回传给 Dify
-    max_agent_steps: int = 8                  # 单次提问允许的命令闭环轮数
+    max_agent_steps: int = 100                  # 单次提问允许的命令闭环轮数
     max_commands_per_message: int = 3
     extract_fenced_code: bool = True          # 允许从 ```bash/```powershell 代码块提取
-    max_output_chars: int = 20000             # 回传给模型的输出截断长度
+    max_output_chars: int = 30000             # 回传给模型的输出截断长度
     allow_patterns: List[str] = field(default_factory=list)
     deny_patterns: List[str] = field(default_factory=lambda: list(DENY_PRESETS))
 
